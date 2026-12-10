@@ -25,17 +25,20 @@ public:
         }
 
         for(int i=0;i<=n-subSize;i++){
-            if(sub[0]==s[i]){
-                if(solve(sub, s.substr(i, subSize), mp)){
-                    return true;
-                }
-            }else{
-                if(mp.count(sub[0]) && mp[sub[0]].count(s[i])){
-                    if(solve(sub, s.substr(i, subSize), mp)){
-                        return true;
-                    }
-                }
+            if(solve(sub, s.substr(i, subSize), mp)){
+                return true;
             }
+            // if(sub[0]==s[i]){
+            //     if(solve(sub, s.substr(i, subSize), mp)){
+            //         return true;
+            //     }
+            // }else{
+            //     if(mp.count(sub[0]) && mp[sub[0]].count(s[i])){
+            //         if(solve(sub, s.substr(i, subSize), mp)){
+            //             return true;
+            //         }
+            //     }
+            // }
         }
         return false;
     }
