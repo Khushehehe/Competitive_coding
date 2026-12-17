@@ -4,19 +4,14 @@ public:
         int n = nums.size();
 
         vector<int> left(n, 2), right(n, 2);
-
         left[0] = 1;
         right[n - 1] = 1;
-
-        // Longest arithmetic subarray ending at i
         for (int i = 1; i < n; i++) {
             if (i >= 2 &&
                 nums[i] - nums[i - 1] == nums[i - 1] - nums[i - 2]) {
                 left[i] = left[i - 1] + 1;
             }
         }
-
-        // Longest arithmetic subarray starting at i
         for (int i = n - 2; i >= 0; i--) {
             if (i + 2 < n &&
                 nums[i + 1] - nums[i] == nums[i + 2] - nums[i + 1]) {
@@ -27,16 +22,10 @@ public:
         int ans = 3;
 
         for (int i = 0; i < n; i++) {
-
-            // Change current element to extend left side
             if (i > 0)
                 ans = max(ans, left[i - 1] + 1);
-
-            // Change current element to extend right side
             if (i + 1 < n)
                 ans = max(ans, right[i + 1] + 1);
-
-            // Change current element to connect both sides
             if (i > 0 && i < n - 1) {
                 int diff = nums[i + 1] - nums[i - 1];
 
